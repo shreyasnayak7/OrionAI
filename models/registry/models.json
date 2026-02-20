@@ -1,0 +1,25 @@
+{
+    "phi": {
+        "name": "microsoft/phi-2",
+        "specialization": [
+            "reasoning",
+            "analysis"
+        ],
+        "avg_latency": 117.05253921508788,
+        "token_cost": 0.003,
+        "context_length": 2048,
+        "enabled": true
+    },
+    "tinyllama": {
+        "name": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+        "specialization": [
+            "general",
+            "fast",
+            "chat"
+        ],
+        "avg_latency": 25.36718861042295,
+        "token_cost": 0.001,
+        "context_length": 2048,
+        "enabled": true
+    }
+}

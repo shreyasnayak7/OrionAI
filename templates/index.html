@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micro-SLM System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <h2>System Insights</h2>
+        <div id="stats-container" class="stats-grid">
+            <div class="stat-card">
+                <span class="label">Status</span>
+                <span class="value" id="stat-status">Ready</span>
+            </div>
+            </div>
+    </aside>
+
+    <main class="chat-container">
+        <header>
+            <h1>Micro-SLM <span class="badge">Orchestrator</span></h1>
+        </header>
+
+        <div id="chat-window" class="chat-window">
+            <div class="message system-message">System: Awaiting your input...</div>
+        </div>
+
+        <div class="input-area">
+            <textarea id="prompt" placeholder="Ask the SLM something..." rows="1"></textarea>
+            <button onclick="generate()" id="send-btn">
+                <i data-lucide="send"></i>
+            </button>
+        </div>
+    </main>
+</div>
+
+<script>
+    // Initialize icons
+    lucide.createIcons();
+
+    // Auto-resize textarea
+    const tx = document.getElementById('prompt');
+    tx.addEventListener("input", function() {
+        this.style.height = "auto";
+        this.style.height = (this.scrollHeight) + "px";
+    });
+
+    async function generate() {
+        const promptInput = document.getElementById("prompt");
+        const chatWindow = document.getElementById("chat-window");
+        const prompt = promptInput.value.trim();
+        
+        if (!prompt) return;
+
+        // 1. Add User Message to UI
+        appendMessage('user', prompt);
+        promptInput.value = "";
+        promptInput.style.height = "auto";
+
+        // 2. Show Loading State
+        document.getElementById("stat-status").innerText = "Processing...";
+        const loadingDiv = appendMessage('system', '...', 'loader');
+
+        try {
+            const res = await fetch("/generate", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({prompt: prompt})
+            });
+
+            const data = await res.json();
+
+            // 3. Update Response & Stats
+            loadingDiv.innerText = data.response;
+            updateStats(data);
+            document.getElementById("stat-status").innerText = "Idle";
+
+        } catch (error) {
+            loadingDiv.innerText = "Error: " + error.message;
+            document.getElementById("stat-status").innerText = "Error";
+        }
+        
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function appendMessage(role, text, className = '') {
+        const chatWindow = document.getElementById("chat-window");
+        const div = document.createElement("div");
+        div.className = `message ${role}-message ${className}`;
+        div.innerText = text;
+        chatWindow.appendChild(div);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+        return div;
+    }
+
+    function updateStats(data) {
+        const statsContainer = document.getElementById("stats-container");
+        const stats = [
+            { label: 'Latency', value: `${data.latency}s` },
+            { label: 'Model', value: data.models_used },
+            { label: 'Intent', value: data.analysis.intent },
+            { label: 'Complexity', value: data.analysis.complexity },
+            { label: 'Mode', value: data.mode }
+        ];
+
+        let html = `<div class="stat-card"><span class="label">Status</span><span class="value" id="stat-status">Ready</span></div>`;
+        stats.forEach(s => {
+            html += `
+                <div class="stat-card">
+                    <span class="label">${s.label}</span>
+                    <span class="value">${s.value}</span>
+                </div>
+            `;
+        });
+        statsContainer.innerHTML = html;
+    }
+</script>
+
+</body>
+</html>

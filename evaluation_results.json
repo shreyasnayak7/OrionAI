@@ -1,0 +1,50 @@
+{
+    "timestamp": "2026-02-16 21:27:28",
+    "results": [
+        {
+            "query": "Explain binary search algorithm",
+            "latency": 12.66,
+            "complexity": "medium",
+            "models_used": [
+                "tinyllama"
+            ]
+        },
+        {
+            "query": "Solve 3x^2 + 5x - 2 = 0",
+            "latency": 5.436,
+            "complexity": "low",
+            "models_used": [
+                "tinyllama"
+            ]
+        },
+        {
+            "query": "Design multi-level cache hierarchy",
+            "latency": 111.927,
+            "complexity": "high",
+            "models_used": [
+                "tinyllama",
+                "phi"
+            ]
+        },
+        {
+            "query": "What is overfitting in machine learning?",
+            "latency": 5.54,
+            "complexity": "low",
+            "models_used": [
+                "tinyllama"
+            ]
+        }
+    ],
+    "summary": {
+        "average_latency_seconds": 33.891,
+        "routing_distribution": {
+            "tinyllama": 3,
+            "tinyllama + phi": 1
+        },
+        "complexity_distribution": {
+            "medium": 1,
+            "low": 2,
+            "high": 1
+        }
+    }
+}

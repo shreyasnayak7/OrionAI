@@ -1,0 +1,17 @@
+
+                              # Architecture #
+
+
+                                User Request
+                                     ↓
+                                Context Analyzer
+                                     ↓
+                                Smart Router
+                                     ↓
+                                Execution Strategy Controller
+                                     ↓
+                                Model(s)
+                                     ↓
+                                Output Composer
+                                     ↓
+                                Final Response
